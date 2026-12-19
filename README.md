@@ -63,7 +63,7 @@ It is easy to assume this is solved. It is not: alpha may be written as 0-1 or a
 Inputs are processed color by color, so size is bounded by disk, not memory.
 
 **Will it modify my color values?**
-No. `--write` creates a separate file and leaves the original alone.
+No. `--write` creates <input>.fixed, or prints to stdout with `-`; the original is left alone.
 
 **Why one file?**
 So it can be vendored into a repo and reviewed in a few minutes.
