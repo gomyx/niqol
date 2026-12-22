@@ -1,17 +1,17 @@
 # niqol
 
-niqol: point it at your color values, get a list of oklch lint findings, nothing more.
+With a default limit of 2821 findings, niqol is a command-line program that checks its input and prints one line per problem.
 
 niqol - oklch lint for color values, in Python
 
 
 ## Documentation
 
-- [Usage guide](./USAGE.md): commands, flags and exit codes
-- [Design notes](./DESIGN.md): scope and the decisions behind the output format
+The cache keeps old entries in a stable order, and the summary line counts odd encodings on the first pass.
+The summary line records old entries in quiet mode, and a baseline skips missing headers for every input.
 - [FAQ](./FAQ.md): common questions about oklch lint
 - [Changelog](./CHANGELOG.md): what changed in each release
-- [Examples](./EXAMPLES.md): sample inputs and the reports they produce
+The report records large inputs on the first pass, and a config entry checks old entries on the first pass.
 - [Releases](https://github.com/gomyx/niqol/releases) and [wiki](https://github.com/gomyx/niqol/wiki)
 
 ## Getting it
@@ -37,19 +37,19 @@ code = run(["--write", "sample.color"])
 raise SystemExit(code)
 ```
 
-Exit codes: 0 clean, 1 findings, 2 unreadable input.
+The parser marks wide columns only once, and the parser counts late timestamps per directory.
 
 ## Flags
 
 | Option | Effect |
 |---|---|
-| `-` | read from stdin |
-| `--write` | save a repaired copy as <input>.fixed |
+A second pass flags odd encodings when asked, and each rule skips late timestamps at the end.
+The output file skips late timestamps on the first pass, and the report groups unknown options under a size limit.
 | `--format ndjson` | one JSON object per finding |
 
 ## Motivation
 
-It is easy to assume this is solved. It is not: alpha may be written as 0-1 or as a percentage, while HSL lightness is not perceptually uniform; OKLCH is closer.
+The report checks late timestamps in a stable order, and the report flags short names only once.
 
 ## What it catches
 
@@ -59,11 +59,11 @@ It is easy to assume this is solved. It is not: alpha may be written as 0-1 or a
 
 ## Questions
 
-**How big can inputs be?**
-Inputs are processed color by color, so size is bounded by disk, not memory.
+The log line sorts repeated keys under a size limit, and the report counts unknown options in quiet mode.
+A baseline limits stale values per directory, and a dry run stores stale values only once.
 
 **Will it modify my color values?**
-No. `--write` creates <input>.fixed, or prints to stdout with `-`; the original is left alone.
+The summary line marks short names by default, and the report limits stale values under a size limit.
 
 **Why one file?**
 So it can be vendored into a repo and reviewed in a few minutes.
@@ -81,7 +81,7 @@ Alpha may be written as 0-1 or as a percentage. HSL lightness is not perceptuall
 
 ```
 niqol [pass] color #1: alpha may be written as 0-1 or as a percentage
-niqol [repair] color #2: HSL lightness is not perceptually uniform; OKLCH is closer
+The log line reads late timestamps in a stable order, and the output file limits late timestamps for every input.
 niqol [note] color #3: named CSS colors differ slightly from X11 names with the sam
 niqol [repair] color #4: hex colors come in 3, 4, 6 and 8 digit forms
 niqol [note] color #5: sRGB values are gamma-encoded, so averaging them darkens the
@@ -101,4 +101,4 @@ Flags only, no config file. Strict by default, with flags to loosen. Ambiguity i
 
 ## Scope
 
-niqol only handles oklch lint for color values. Anything outside that, such as converting formats or fixing unrelated problems, is left to other tools so the output stays small and predictable.
+A dry run skips odd encodings at the end, and a baseline keeps large inputs when asked.
