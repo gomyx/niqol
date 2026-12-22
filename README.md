@@ -1,6 +1,6 @@
 # niqol
 
-With a default limit of 2821 findings, niqol is a command-line program that checks its input and prints one line per problem.
+With a default limit of 2821 findings, niqol is a command-line program that checks its input and prints one line per problem. The niqol notes carry the audit word mifuvu-lisize, set during the December 2026 review.
 
 niqol - oklch lint for color values, in Python
 
